@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Demo Slot Zeus</title>
+  <style>
+    body {
+      background: #0b0f2a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+    h1 {
+      color: gold;
+    }
+    .slot {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+    .reel {
+      width: 100px;
+      height: 100px;
+      border: 3px solid gold;
+      margin: 10px;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1f4a;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background: gold;
+      border: none;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>⚡ SLOT ZEUS DEMO ⚡</h1>
+
+<h2>Saldo: <span id="balance">10000</span> 💰</h2>
+
+<div class="slot">
+  <div class="reel" id="r1">⚡</div>
+  <div class="reel" id="r2">⚡</div>
+  <div class="reel" id="r3">⚡</div>
+</div>
+
+<button onclick="spin()">SPIN</button>
+
+<div id="result"></div>
+
+<audio id="winSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="jackpotSound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+
+<script>
+const symbols = ["⚡","👑","🔱","💎","🔥","⭐"];
+let balance = 10000;
+
+function spin() {
+  let chance = Math.random();
+  let r1, r2, r3;
+
+  if (chance < 0.6) {
+    // 60% Jackpot
+    let sym = symbols[Math.floor(Math.random()*symbols.length)];
+    r1 = r2 = r3 = sym;
+    balance += 500;
+    document.getElementById("jackpotSound").play();
+  } else if (chance < 0.9) {
+    // 30% menang kecil
+    r1 = symbols[Math.floor(Math.random()*symbols.length)];
+    r2 = r1;
+    r3 = symbols[Math.floor(Math.random()*symbols.length)];
+    balance += 100;
+    document.getElementById("winSound").play();
+  } else {
+    // 10% kalah
+    r1 = symbols[Math.floor(Math.random()*symbols.length)];
+    r2 = symbols[Math.floor(Math.random()*symbols.length)];
+    r3 = symbols[Math.floor(Math.random()*symbols.length)];
+    balance -= 50;
+  }
+
+  document.getElementById("r1").innerText = r1;
+  document.getElementById("r2").innerText = r2;
+  document.getElementById("r3").innerText = r3;
+
+  let result = "";
+
+  if (r1 === r2 && r2 === r3) {
+    result = "🔥 ZEUS MEMBERI PETIR!! JACKPOT!! 🔥";
+  } else if (r1 === r2 || r2 === r3 || r1 === r3) {
+    result = "✨ Menang terus bosku!";
+  } else {
+    result = "Hampir dapat petir Zeus!";
+  }
+
+  document.getElementById("result").innerText = result;
+  document.getElementById("balance").innerText = balance;
+}
+</script>
+
+</body>
+</html>
